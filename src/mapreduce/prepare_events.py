@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 
-# Input directory containing raw event JSON files
+#input directory containing raw event JSON files
 INPUT_DIR = Path("data/raw/match_stats/events")
 
-# Output directory for flattened JSONL data
+#Output directory for flattened JSONL data
 OUTPUT_DIR = Path("data/processed")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -21,7 +21,7 @@ with open(OUTPUT_FILE, "w", encoding="utf-8") as output:
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
 
-        # Handle either a list of events or a single event
+        #handle either a list of events or a single event
         events = data if isinstance(data, list) else [data]
 
         for event in events:
