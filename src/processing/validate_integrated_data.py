@@ -1,9 +1,9 @@
 import pandas as pd
 from pathlib import Path
 
-# ==========================================
+
 # 1. PROJECT PATHS
-# ==========================================
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -17,9 +17,9 @@ INPUT_FILE = (
 OUTPUT_DIR = PROJECT_ROOT / "data" / "processed"
 REPORT_FILE = OUTPUT_DIR / "validation_report.txt"
 
-# ==========================================
+
 # 2. LOAD DATASET
-# ==========================================
+
 
 def validate_dataset():
 
@@ -41,9 +41,9 @@ def validate_dataset():
     log(f"\nTotal records: {len(df):,}")
     log(f"Total columns: {len(df.columns)}")
 
-    # ======================================
+   
     # 3. REQUIRED COLUMN CHECK
-    # ======================================
+   
 
     log("\n1. REQUIRED COLUMN VALIDATION")
 
@@ -79,9 +79,9 @@ def validate_dataset():
             f"Cannot continue. Missing columns: {missing_columns}"
         )
 
-    # ======================================
+   
     # 4. SESSION VALIDATION
-    # ======================================
+ 
 
     log("\n2. SESSION TYPE VALIDATION")
 
@@ -94,9 +94,9 @@ def validate_dataset():
 
     log(f"\nInvalid session records: {len(invalid_sessions):,}")
 
-    # ======================================
+   
     # 5. MATCH ID VALIDATION
-    # ======================================
+ 
 
     log("\n3. MATCH ID VALIDATION")
 
@@ -119,9 +119,9 @@ def validate_dataset():
 
     log("Training sessions are checked separately.")
 
-    # ======================================
+  
     # 6. MISSING VALUE ANALYSIS
-    # ======================================
+ 
 
     log("\n4. MISSING VALUE ANALYSIS")
 
@@ -134,9 +134,9 @@ def validate_dataset():
     else:
         log(missing.to_string())
 
-    # ======================================
+   
     # 7. DUPLICATE VALIDATION
-    # ======================================
+    
 
     log("\n5. DUPLICATE VALIDATION")
 
@@ -149,9 +149,9 @@ def validate_dataset():
     else:
         log("WARNING: Duplicate rows detected.")
 
-    # ======================================
+   
     # 8. PLAYER ID VALIDATION
-    # ======================================
+  
 
     log("\n6. PLAYER ID VALIDATION")
 
@@ -173,9 +173,9 @@ def validate_dataset():
     log(f"Unique player IDs: {df['player_id'].nunique():,}")
     log(f"Player ID conflicts: {len(player_conflicts):,}")
 
-    # ======================================
+   
     # 9. TEAM ID VALIDATION
-    # ======================================
+   
 
     log("\n7. TEAM ID VALIDATION")
 
@@ -197,9 +197,9 @@ def validate_dataset():
     log(f"Unique teams: {df['team_id'].nunique():,}")
     log(f"Team ID conflicts: {len(team_conflicts):,}")
 
-    # ======================================
+    
     # 10. NUMERICAL VALIDATION
-    # ======================================
+    
 
     log("\n8. NUMERICAL FEATURE VALIDATION")
 
@@ -228,9 +228,9 @@ def validate_dataset():
     log(f"\nNegative speed records: {negative_speed:,}")
     log(f"Negative distance records: {negative_distance:,}")
 
-    # ======================================
+
     # 11. GPS COORDINATE VALIDATION
-    # ======================================
+  
 
     log("\n9. GPS COORDINATE VALIDATION")
 
@@ -245,9 +245,9 @@ def validate_dataset():
     log(f"Invalid X coordinates: {invalid_x:,}")
     log(f"Invalid Y coordinates: {invalid_y:,}")
 
-    # ======================================
+   
     # 12. RECORD PRESERVATION
-    # ======================================
+ 
 
     log("\n10. RECORD PRESERVATION")
 
@@ -260,9 +260,9 @@ def validate_dataset():
     else:
         log("WARNING: Record count differs from expected.")
 
-    # ======================================
+   
     # 13. FINAL VALIDATION REPORT
-    # ======================================
+
 
     log("\n========== VALIDATION COMPLETED ==========")
 
@@ -274,9 +274,9 @@ def validate_dataset():
     log(f"\nValidation report saved to: {REPORT_FILE}")
 
 
-# ==========================================
+
 # 14. MAIN EXECUTION
-# ==========================================
+
 
 if __name__ == "__main__":
     validate_dataset()
