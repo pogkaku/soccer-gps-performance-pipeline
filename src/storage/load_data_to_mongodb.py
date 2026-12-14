@@ -8,9 +8,9 @@ from pymongo import ReplaceOne
 from src.storage.mongodb_connection import get_database
 
 
-# ============================================================
+
 # 1. PROJECT CONFIGURATION
-# ============================================================
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -29,9 +29,9 @@ COLLECTIONS = [
 ]
 
 
-# ============================================================
+
 # 2. HELPER FUNCTIONS
-# ============================================================
+
 
 def clean_value(value):
     """Convert pandas and NumPy values into MongoDB-safe values."""
@@ -108,9 +108,9 @@ def write_batch(collection, operations):
     operations.clear()
 
 
-# ============================================================
+
 # 3. LOAD PLAYERS
-# ============================================================
+
 
 def load_players(db):
 
@@ -185,9 +185,9 @@ def load_players(db):
     return count
 
 
-# ============================================================
+
 # 4. LOAD GPS TELEMETRY AND SESSION INFORMATION
-# ============================================================
+
 
 def load_gps_telemetry(db):
 
@@ -306,9 +306,9 @@ def load_gps_telemetry(db):
     return total_records, len(session_summary)
 
 
-# ============================================================
+
 # 5. LOAD MATCH EVENTS AND LINEUPS
-# ============================================================
+
 
 def load_match_statistics(db):
 
@@ -390,9 +390,9 @@ def load_match_statistics(db):
     return count
 
 
-# ============================================================
+
 # 6. MAIN DATA LOADING PIPELINE
-# ============================================================
+
 
 def main():
 
@@ -451,9 +451,9 @@ def main():
         print("\nMongoDB connection closed.")
 
 
-# ============================================================
+
 # 7. EXECUTION
-# ============================================================
+
 
 if __name__ == "__main__":
     main()
