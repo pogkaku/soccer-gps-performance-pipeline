@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 from collections import defaultdict
 
-# Project directories
+#Project directories
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 LINEUP_DIR = PROJECT_ROOT / "data/raw/match_stats/lineups"
@@ -28,7 +28,7 @@ def extract_player_data():
     if not lineup_files:
         raise FileNotFoundError("No lineup JSON files found.")
 
-    # Process each match
+    #Processx each match
     for file_path in lineup_files:
 
         match_id = file_path.stem
@@ -49,7 +49,7 @@ def extract_player_data():
                 if player_id is None:
                     continue
 
-                # Extract playing positions
+                #extract playing positions
                 positions = sorted({
                     position.get("position", "Unspecified")
                     for position in player.get("positions", [])
@@ -61,7 +61,7 @@ def extract_player_data():
 
                 position_names = "; ".join(positions)
 
-                # Player-match appearance record
+                #Player-match appearance record
                 appearance = {
                     "match_id": match_id,
                     "player_id": player_id,
@@ -74,7 +74,7 @@ def extract_player_data():
 
                 player_appearances.append(appearance)
 
-                # Unique player record
+                #Unique player record
                 if player_id not in unique_players:
 
                     unique_players[player_id] = {
@@ -111,7 +111,7 @@ def save_player_datasets(appearances, players):
         writer.writeheader()
         writer.writerows(appearances)
 
-    # Save unique players
+    #Save unique players
     player_columns = [
         "player_id",
         "player_name",
