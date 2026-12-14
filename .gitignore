@@ -1,0 +1,33 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+
+# Large raw and processed datasets
+data/raw/
+data/processed/*.csv
+data/processed/*.jsonl
+data/processed/*.parquet
+data/processed/*.txt
+data/processed/analytics/
+data/processed/gps_telemetry/
+data/processed/mapreduce_output/
+data/processed/team_performance_csv/
+data/processed/team_performance_parquet/
