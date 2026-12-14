@@ -3,9 +3,9 @@ import unicodedata
 from pathlib import Path
 
 
-# =====================================================
+
 # 1. PROJECT PATHS
-# =====================================================
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -39,9 +39,9 @@ UNMATCHED_FILE = (
 )
 
 
-# =====================================================
+
 # 2. HELPER FUNCTION: NORMALIZE PLAYER NAMES
-# =====================================================
+
 
 def normalize_name(series):
 
@@ -65,9 +65,8 @@ def normalize_name(series):
     return series.apply(clean_name)
 
 
-# =====================================================
+
 # 3. LOAD DATASETS
-# =====================================================
 
 def integrate_datasets():
 
@@ -81,9 +80,9 @@ def integrate_datasets():
     print(f"Player-match records loaded: {len(players):,}")
 
 
-    # =================================================
+    
     # 4. VALIDATE REQUIRED COLUMNS
-    # =================================================
+    
 
     required_gps = [
         "session_id",
@@ -124,9 +123,9 @@ def integrate_datasets():
         )
 
 
-    # =================================================
+    
     # 5. MATCHING KEY DIAGNOSTICS
-    # =================================================
+    
 
     print("\n========== MATCHING KEY DIAGNOSTICS ==========")
 
@@ -145,9 +144,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 6. NORMALIZE MATCH IDS
-    # =================================================
+    
 
     gps["match_id"] = pd.to_numeric(
         gps["match_id"],
@@ -165,9 +164,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 7. NORMALIZE PLAYER NAMES
-    # =================================================
+    
 
     gps["_player_key"] = normalize_name(
         gps["player_name"]
@@ -178,9 +177,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 8. CREATE FALLBACK MATCHING KEY
-    # =================================================
+    
 
     # Use match_id when available.
     # Otherwise use source_match_id.
@@ -202,9 +201,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 9. REMOVE INVALID MATCHING KEYS
-    # =================================================
+    
 
     gps_valid = gps.dropna(
         subset=[
@@ -229,9 +228,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+
     # 10. PREPARE PLAYER LOOKUP DATASET
-    # =================================================
+    
 
     player_columns = [
         "match_id",
@@ -258,9 +257,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 11. REMOVE DUPLICATE PLAYER-MATCH KEYS
-    # =================================================
+    
 
     duplicates = player_lookup.duplicated(
         subset=[
@@ -286,9 +285,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 12. INTEGRATE GPS WITH PLAYER INFORMATION
-    # =================================================
+    
 
     print("\n========== INTEGRATING DATASETS ==========")
 
@@ -304,9 +303,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 13. MATCHING QUALITY REPORT
-    # =================================================
+    
 
     matched = (
         integrated["_merge"] == "both"
@@ -336,9 +335,9 @@ def integrate_datasets():
     print(f"Matching rate: {match_rate:.2f}%")
 
 
-    # =================================================
+    
     # 14. MATCHING BREAKDOWN
-    # =================================================
+    
 
     print("\n========== MATCHING BREAKDOWN ==========")
 
@@ -357,9 +356,9 @@ def integrate_datasets():
     print(matching_breakdown)
 
 
-    # =================================================
+   
     # 15. SAVE UNMATCHED RECORDS
-    # =================================================
+ 
 
     unmatched_data = integrated[
         integrated["_merge"] == "left_only"
@@ -384,9 +383,9 @@ def integrate_datasets():
     print(UNMATCHED_FILE)
 
 
-    # =================================================
+   
     # 16. REMOVE TEMPORARY COLUMNS
-    # =================================================
+ 
 
     integrated.drop(
         columns=[
@@ -398,9 +397,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+    
     # 17. DATA INTEGRITY CHECKS
-    # =================================================
+  
 
     print("\n========== DATA INTEGRITY CHECK ==========")
 
@@ -423,9 +422,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+  
     # 18. SAVE FINAL INTEGRATED DATASET
-    # =================================================
+    
 
     OUTPUT_FILE.parent.mkdir(
         parents=True,
@@ -438,9 +437,9 @@ def integrate_datasets():
     )
 
 
-    # =================================================
+ 
     # 19. FINAL SUMMARY
-    # =================================================
+   
 
     print("\n========== INTEGRATION COMPLETED ==========")
 
@@ -465,9 +464,9 @@ def integrate_datasets():
     print("\n============================================")
 
 
-# =====================================================
+
 # 20. MAIN EXECUTION
-# =====================================================
+
 
 if __name__ == "__main__":
 
