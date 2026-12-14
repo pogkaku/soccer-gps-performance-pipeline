@@ -21,6 +21,6 @@ for line in sys.stdin:
     except ValueError:
         continue
 
-# Output the final group
+#Output the final group
 if current_key is not None:
     print(f"{current_key}\t{current_count}")
