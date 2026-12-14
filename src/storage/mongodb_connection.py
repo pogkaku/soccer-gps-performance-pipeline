@@ -1,18 +1,18 @@
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 
-# ==========================================
+
 # MongoDB Configuration
-# ==========================================
+
 
 MONGO_URI = "mongodb://127.0.0.1:27017/"
 
 DATABASE_NAME = "football_performance_db"
 
 
-# ==========================================
+
 # MongoDB Collections
-# ==========================================
+
 
 COLLECTIONS = [
     "gps_telemetry",
@@ -23,9 +23,9 @@ COLLECTIONS = [
 ]
 
 
-# ==========================================
+
 # Database Connection
-# ==========================================
+
 
 def get_database():
     """
@@ -52,9 +52,9 @@ def get_database():
         raise
 
 
-# ==========================================
+
 # Collection Validation
-# ==========================================
+
 
 def check_collections(db):
     """
@@ -76,9 +76,9 @@ def check_collections(db):
         print(f"{collection}: {status}")
 
 
-# ==========================================
+
 # Main Execution
-# ==========================================
+
 
 if __name__ == "__main__":
 
